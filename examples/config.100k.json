@@ -1,0 +1,94 @@
+{
+  "data": {
+    "wavelengths_nm": [
+      400, 410, 420, 430, 440, 450, 460, 470,
+      480, 490, 500, 510, 520, 530, 540, 550,
+      560, 570, 580, 590, 600, 610, 620, 630,
+      640, 650, 660, 670, 680, 690, 700
+    ],
+    "spectrum_columns": [
+      "R_400", "R_410", "R_420", "R_430", "R_440", "R_450", "R_460", "R_470",
+      "R_480", "R_490", "R_500", "R_510", "R_520", "R_530", "R_540", "R_550",
+      "R_560", "R_570", "R_580", "R_590", "R_600", "R_610", "R_620", "R_630",
+      "R_640", "R_650", "R_660", "R_670", "R_680", "R_690", "R_700"
+    ],
+    "recipe_channels": [
+      {
+        "name": "RED_01",
+        "column": "recipe_red",
+        "max_amount": 2.0,
+        "dose_step": 0.001
+      },
+      {
+        "name": "YELLOW_01",
+        "column": "recipe_yellow",
+        "max_amount": 2.0,
+        "dose_step": 0.001
+      },
+      {
+        "name": "BLUE_01",
+        "column": "recipe_blue",
+        "max_amount": 2.0,
+        "dose_step": 0.001
+      },
+      {
+        "name": "BLACK_01",
+        "column": "recipe_black",
+        "max_amount": 1.0,
+        "dose_step": 0.001
+      }
+    ],
+    "id_column": "sample_id",
+    "split_column": "split",
+    "numeric_context_columns": ["temperature_c", "ph", "time_min", "liquor_ratio"],
+    "categorical_context_columns": ["fabric_id", "process_id", "machine_id", "dye_lot_group"],
+    "categorical_min_frequency": 3,
+    "reflectance_unit": "fraction",
+    "recipe_unit": "% owf",
+    "observer": "CIE 1931 2 Degree Standard Observer",
+    "evaluation_illuminants": ["D65", "A", "FL11"],
+    "train_split": "train",
+    "validation_split": "validation",
+    "test_split": "test"
+  },
+  "model": {
+    "d_model": 128,
+    "nhead": 8,
+    "spectrum_encoder_layers": 4,
+    "recipe_decoder_layers": 3,
+    "forward_recipe_layers": 3,
+    "forward_spectrum_layers": 2,
+    "dim_feedforward": 512,
+    "dropout": 0.1,
+    "num_candidates": 5,
+    "activation": "gelu"
+  },
+  "training": {
+    "epochs": 80,
+    "forward_pretrain_epochs": 15,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "warmup_steps": 1500,
+    "min_learning_rate_ratio": 0.05,
+    "gradient_clip": 1.0,
+    "early_stopping_patience": 12,
+    "early_stopping_min_delta": 0.00001,
+    "num_workers": 4,
+    "seed": 42,
+    "device": "auto",
+    "amp": true,
+    "presence_threshold": 0.0001,
+    "presence_positive_weight": 3.0,
+    "diversity_margin": 0.08,
+    "losses": {
+      "recipe_amount": 1.0,
+      "recipe_presence": 0.35,
+      "forward_spectrum": 1.0,
+      "cycle_spectrum": 0.8,
+      "spectral_derivative": 0.15,
+      "candidate_confidence": 0.1,
+      "diversity": 0.03
+    }
+  }
+}

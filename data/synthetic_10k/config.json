@@ -1,0 +1,158 @@
+{
+  "data": {
+    "wavelengths_nm": [
+      400.0,
+      410.0,
+      420.0,
+      430.0,
+      440.0,
+      450.0,
+      460.0,
+      470.0,
+      480.0,
+      490.0,
+      500.0,
+      510.0,
+      520.0,
+      530.0,
+      540.0,
+      550.0,
+      560.0,
+      570.0,
+      580.0,
+      590.0,
+      600.0,
+      610.0,
+      620.0,
+      630.0,
+      640.0,
+      650.0,
+      660.0,
+      670.0,
+      680.0,
+      690.0,
+      700.0
+    ],
+    "spectrum_columns": [
+      "R_400",
+      "R_410",
+      "R_420",
+      "R_430",
+      "R_440",
+      "R_450",
+      "R_460",
+      "R_470",
+      "R_480",
+      "R_490",
+      "R_500",
+      "R_510",
+      "R_520",
+      "R_530",
+      "R_540",
+      "R_550",
+      "R_560",
+      "R_570",
+      "R_580",
+      "R_590",
+      "R_600",
+      "R_610",
+      "R_620",
+      "R_630",
+      "R_640",
+      "R_650",
+      "R_660",
+      "R_670",
+      "R_680",
+      "R_690",
+      "R_700"
+    ],
+    "recipe_channels": [
+      {
+        "name": "RED_01",
+        "column": "recipe_red",
+        "max_amount": 1.0,
+        "dose_step": 0.001
+      },
+      {
+        "name": "YELLOW_01",
+        "column": "recipe_yellow",
+        "max_amount": 0.8,
+        "dose_step": 0.001
+      },
+      {
+        "name": "BLUE_01",
+        "column": "recipe_blue",
+        "max_amount": 0.8,
+        "dose_step": 0.001
+      },
+      {
+        "name": "BLACK_01",
+        "column": "recipe_black",
+        "max_amount": 0.5,
+        "dose_step": 0.001
+      }
+    ],
+    "id_column": "sample_id",
+    "split_column": "split",
+    "numeric_context_columns": [
+      "temperature_c",
+      "ph"
+    ],
+    "categorical_context_columns": [
+      "fabric_id",
+      "machine_id"
+    ],
+    "categorical_min_frequency": 1,
+    "reflectance_unit": "fraction",
+    "recipe_unit": "% owf",
+    "observer": "CIE 1931 2 Degree Standard Observer",
+    "evaluation_illuminants": [
+      "D65",
+      "A",
+      "FL11"
+    ],
+    "train_split": "train",
+    "validation_split": "validation",
+    "test_split": "test"
+  },
+  "model": {
+    "d_model": 64,
+    "nhead": 4,
+    "spectrum_encoder_layers": 2,
+    "recipe_decoder_layers": 2,
+    "forward_recipe_layers": 2,
+    "forward_spectrum_layers": 2,
+    "dim_feedforward": 192,
+    "dropout": 0.08,
+    "num_candidates": 4,
+    "activation": "gelu"
+  },
+  "training": {
+    "epochs": 24,
+    "forward_pretrain_epochs": 5,
+    "batch_size": 128,
+    "learning_rate": 0.0004,
+    "weight_decay": 0.0001,
+    "warmup_steps": 200,
+    "min_learning_rate_ratio": 0.05,
+    "gradient_clip": 1.0,
+    "early_stopping_patience": 6,
+    "early_stopping_min_delta": 1e-05,
+    "num_workers": 0,
+    "seed": 42,
+    "device": "auto",
+    "amp": true,
+    "presence_threshold": 0.0001,
+    "presence_positive_weight": 3.0,
+    "diversity_margin": 0.08,
+    "losses": {
+      "recipe_amount": 1.0,
+      "recipe_presence": 0.35,
+      "forward_spectrum": 1.0,
+      "cycle_spectrum": 0.8,
+      "spectral_derivative": 0.15,
+      "candidate_confidence": 0.1,
+      "diversity": 0.03
+    }
+  }
+}
